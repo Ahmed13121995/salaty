@@ -13,8 +13,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip project archive
-        run: unzip -o Salaty-Android-Project.zip
+      - name: Unzip project archive safely
+        run: |
+          ls -la
+          unzip -o "*.zip" -x ".github/*"
+          ls -la
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
